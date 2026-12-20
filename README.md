@@ -62,6 +62,13 @@ Status badges (pick one): `<span class="badge b-soon">Coming soon</span>` or `<s
 The Android badge uses a phone outline, never the Android robot (brand guard and Google trademark rules).
 The whole card is clickable through the title link; the optional button stays clickable on top of it.
 
+## Follow and tip links (prepared, off)
+
+`index.html` (About section) and `break-showdown/index.html` (after the feedback line) hold a commented-out
+"SUPPORT LINKS" block. To switch it on: replace `FACEBOOK_PAGE_URL` and `COFFEE_PAGE_URL` with the real links, remove the
+comment markers, and check that no `_URL` placeholder is left (`git grep -n "_PAGE_URL"`). Plain `<a>` links only: no
+Facebook or Buy Me a Coffee widget, button script or embed, because the site promises no trackers.
+
 ## Per-app themes
 
 Each app may have **one** `<slug>/theme.css`, linked **after** `site.css` on that app's pages only:
