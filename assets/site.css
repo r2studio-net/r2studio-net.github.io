@@ -191,6 +191,7 @@ footer{background:var(--ink);color:var(--on-navy-muted);font:400 .9375rem/1.6 va
 .footer-brand img{display:block;width:48px;height:48px;border-radius:11px;box-shadow:0 0 0 2px rgba(255,247,240,.2);margin-bottom:12px}
 .footer-brand strong{color:var(--cream)}
 footer .footer-h{color:var(--mango);font-weight:800;font-size:.8125rem;letter-spacing:.1em;text-transform:uppercase;margin:0 0 4px}
+footer .footer-h.footer-h-gap{margin-top:22px}
 footer ul{list-style:none;margin:0;padding:0}
 footer a{color:var(--cream);text-decoration:none;display:inline-block;padding:10px 0}
 footer a:hover,footer a:focus-visible{text-decoration:underline}
