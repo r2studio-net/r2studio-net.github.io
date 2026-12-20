@@ -1,0 +1,44 @@
+/* Break Showdown theme. Source: Break Showdown repo, src/client/style.css. After site.css, this app only; never header/footer.
+   Rajdhani: OFL, fonts/OFL.txt. Contrast: text on bg 18:1, on panel 16:1; dim 6.7/6.1:1; cyan links 13:1;
+   btn text on cyan/lime 14:1+; bold on panel: pink 5.4, violet 4.8, amber/lime/cyan 10+. */
+@font-face{font-family:"Rajdhani";src:url("fonts/Rajdhani-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Rajdhani";src:url("fonts/Rajdhani-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Rajdhani";src:url("fonts/Rajdhani-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{
+  --bs-bg:#07060f;--bs-panel:#121119;--bs-line:rgba(255,255,255,.1);--bs-txt:#eef0ff;--bs-dim:#8e92b8;
+  --bs-cyan:#19e6ff;--bs-pink:#ff2e93;--bs-lime:#b6ff3b;--bs-amber:#ffb627;--bs-violet:#9b5cff;
+  --bs-fd:"Rajdhani","Bahnschrift","Roboto Condensed","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --page-bg:var(--bs-bg);--page-text:var(--bs-txt);--page-muted:var(--bs-dim);
+  --page-surface:var(--bs-panel);--page-surface-line:var(--bs-line);--page-shadow:none;--page-link:var(--bs-cyan);
+  --page-font-display:var(--bs-fd);--page-h1-weight:700;--page-h-case:uppercase;--page-h-tracking:.06em;
+  --h2-bar:linear-gradient(90deg,var(--bs-pink),var(--bs-amber));--focus:var(--bs-cyan);--card-radius:20px;
+  --btn-bg:linear-gradient(90deg,var(--bs-cyan),var(--bs-lime));--btn-bg-hover:var(--btn-bg);--btn-text:#061016;
+  --btn-border:0;--btn-shadow:0 0 24px rgba(25,230,255,.35);--btn-shadow-hover:0 0 32px rgba(25,230,255,.5);
+  --btn-shadow-active:0 0 12px rgba(25,230,255,.3);--soft-bg-hover:rgba(255,255,255,.12);--btn-radius:14px;--btn-case:uppercase;--btn-tracking:.08em;--btn-font:var(--bs-fd);
+  --soft-bg:rgba(255,255,255,.07);--soft-text:var(--bs-txt);--soft-border:1px solid var(--bs-line);
+  --dis-bg:rgba(255,255,255,.06);--dis-text:var(--bs-dim);--dis-line:rgba(255,255,255,.28);
+  --pill-bg:var(--bs-panel);--pill-text:var(--bs-txt);--pill-border:1px solid var(--bs-line);--pill-dot:var(--bs-cyan);
+  --step-bg:linear-gradient(135deg,var(--bs-cyan),var(--bs-lime));--step-text:#061016;--step-radius:12px;
+  --img-border:1px solid rgba(25,230,255,.45);--img-shadow:0 0 40px rgba(25,230,255,.18);--img-radius:22px;
+  --sheet-bg:var(--bs-panel);--sheet-line:var(--bs-line);--marker:var(--bs-cyan);--code-bg:rgba(255,255,255,.08);
+}
+body{background:radial-gradient(900px 500px at 12% 80px,rgba(155,92,255,.24),transparent 60%),
+  radial-gradient(800px 500px at 92% 80px,rgba(25,230,255,.14),transparent 60%),
+  radial-gradient(900px 600px at 50% 110%,rgba(255,46,147,.18),transparent 60%),var(--bs-bg)}
+main.wrap .hero{font:600 1.125rem/1.5 var(--bs-fd)}
+main.wrap h1{background:linear-gradient(180deg,#fff,var(--bs-cyan));-webkit-background-clip:text;background-clip:text;
+  color:transparent;filter:drop-shadow(0 0 14px rgba(25,230,255,.45))}
+main.wrap .hero>h2,main.wrap article h2{letter-spacing:.08em;color:#fff}
+main.wrap .pill{font-family:var(--bs-fd);font-weight:600}
+main.wrap .btn:not([aria-disabled="true"]):hover,main.wrap .btn:active{filter:brightness(1.08);box-shadow:var(--btn-shadow)}
+main.wrap .hero>ul>li{--gc:var(--bs-cyan);--gg:rgba(25,230,255,.16);
+  background-image:radial-gradient(280px 120px at 0 0,var(--gg),transparent 70%)}
+main.wrap .hero>ul>li:nth-child(5n+2){--gc:var(--bs-pink);--gg:rgba(255,46,147,.16)}
+main.wrap .hero>ul>li:nth-child(5n+3){--gc:var(--bs-lime);--gg:rgba(182,255,59,.14)}
+main.wrap .hero>ul>li:nth-child(5n+4){--gc:var(--bs-amber);--gg:rgba(255,182,39,.14)}
+main.wrap .hero>ul>li:nth-child(5n+5){--gc:var(--bs-violet);--gg:rgba(155,92,255,.18)}
+main.wrap .hero>ul>li strong{color:var(--gc);font-weight:700;letter-spacing:.04em}
+main.wrap .hero>ul>li::before{background:transparent;border:2px solid var(--gc)}
+main.wrap .hero>ul>li::after{border-color:var(--gc)}
+main.wrap article strong{color:#fff}
+@media (forced-colors:active){main.wrap h1{background:none;color:CanvasText;filter:none}}

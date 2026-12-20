@@ -1,0 +1,31 @@
+/* Mine Tally page theme. Source: mine-tally/code/.../ui/theme/Theme.kt (Palette, TallyType) and docs/DESIGN.md sections 1-3.
+   Loaded after site.css on Mine Tally pages only. Never styles the header or footer. System fonts.
+   Contrast: ink #1D2140 on canvas #FFF7EF 14.7:1; inkSoft #5B6080 5.8:1; coralText #C8352B links 4.9:1 on canvas, 5.3:1 on white;
+   white on coralFill #D63B30 4.65:1 (17px 700 labels); tealText #0B7A70 on tealSoft #DDF5F2 4.6:1, on white 5.2:1.
+   Yellow #FFD23F is decoration only. */
+:root{
+  --mt-coral-fill:#D63B30;--mt-coral-text:#C8352B;--mt-coral-soft:#FFE4E0;--mt-grad-end:#E86A00;
+  --mt-ink:#1D2140;--mt-ink-soft:#5B6080;--mt-canvas:#FFF7EF;--mt-line:#EADFD3;
+  --mt-teal:#0FA89A;--mt-teal-text:#0B7A70;--mt-teal-soft:#DDF5F2;--mt-sun:#FFD23F;
+  --page-bg:var(--mt-canvas);--page-text:var(--mt-ink);--page-muted:var(--mt-ink-soft);
+  --page-surface:#fff;--page-surface-line:var(--mt-line);--page-shadow:0 4px 12px rgba(29,33,64,.06);
+  --page-link:var(--mt-coral-text);--card-radius:24px;--focus:var(--mt-ink);
+  --h2-bar:linear-gradient(135deg,var(--mt-coral-fill),var(--mt-grad-end));
+  --btn-bg:var(--mt-coral-fill);--btn-bg-hover:#C2352B;--btn-text:#fff;--btn-border:0;
+  --btn-shadow:0 2px 6px rgba(29,33,64,.14);--btn-shadow-hover:0 4px 10px rgba(29,33,64,.18);
+  --btn-shadow-active:0 1px 2px rgba(29,33,64,.14);--soft-bg-hover:var(--mt-teal-soft);--btn-radius:16px;
+  --soft-bg:#fff;--soft-text:var(--mt-teal-text);--soft-border:2px solid var(--mt-teal-text);
+  --pill-bg:var(--mt-teal-soft);--pill-text:var(--mt-teal-text);--pill-border:0;--pill-dot:var(--mt-teal);
+  --step-bg:var(--mt-coral-fill);--step-text:#fff;--step-radius:12px;
+  --check-bg:var(--mt-teal-soft);--check-ink:var(--mt-teal-text);
+  --img-border:0;--img-shadow:0 4px 12px rgba(29,33,64,.06),0 16px 40px rgba(214,59,48,.20);--img-radius:24px;
+  --sheet-bg:#fff;--sheet-line:var(--mt-line);--marker:var(--mt-teal-text);--code-bg:var(--mt-teal-soft);
+}
+main.wrap .btn{font-weight:700}
+main.wrap .btn:not([aria-disabled="true"]):hover{background:var(--btn-bg-hover)}
+main.wrap section.hero > h1{position:relative;display:inline-block;padding-right:22px}
+main.wrap section.hero > h1::after{content:"";position:absolute;right:0;top:.12em;width:14px;height:14px;border-radius:50%;
+  background:var(--mt-sun);box-shadow:0 0 0 3px #fff}
+main.wrap section.hero > ol > li::before{font-size:1.125rem}
+main.wrap article h2{color:var(--mt-ink)}
+main.wrap article strong{color:var(--mt-ink)}
