@@ -9,7 +9,7 @@ Design spec: `Publisher/brand/SITE_DESIGN.md` (kept outside this repo) (preview:
 - `assets/site.css`: shared style (studio tokens, page tokens, header, footer, cards).
 - Logo (adopted 2026-12-21; masters and colours in `Publisher/brand/logo/`): `assets/r2studio-logo.png` (navy tile, light
   backgrounds, og:image), `assets/r2studio-logo-on-navy.png` (white tile, for the navy About card and footer),
-  `assets/r2studio-logo.svg` + `favicon-32.png` (favicon), `apple-touch-icon.png`.
+  `favicon-32.png` (favicon; Gemini artwork, no SVG master), `apple-touch-icon.png`.
 - Palette from the logo: Deep Navy `#13192B`, Mango Gold `#FF9F00` (fills only, never text on light), Warm Light `#F4F5F7`.
 - `break-showdown/fonts/`: Rajdhani WOFF2 files plus `OFL.txt` (SIL Open Font License 1.1). Loaded only by Break Showdown pages.
 
