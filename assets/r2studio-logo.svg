@@ -1,6 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" rx="112" fill="#1D2140"/>
-  <rect x="96" y="368" width="320" height="22" rx="11" fill="#E86A00"/>
-  <text x="256" y="322" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="250" letter-spacing="-8" fill="#FFF7F0">R<tspan fill="#D63B30">2</tspan></text>
-  <text x="256" y="446" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="44" letter-spacing="14" fill="#FFF7F0">STUDIO</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="R2Studio">
+  <defs><clipPath id="r"><path d="M108 95H276Q354 95 354 172Q354 238 306 290L408 417H108Z"/></clipPath></defs>
+  <rect width="512" height="512" rx="112" fill="#13192B"/>
+  <path d="M108 95H276Q354 95 354 172Q354 238 306 290L408 417H108Z" fill="#FFFFFF"/>
+  <g clip-path="url(#r)">
+    <path d="M185 242C185 211 211 191 240 191C270 191 291 211 291 238C291 262 276 279 255 297L205 340C187 357 180 380 180 432" fill="none" stroke="#13192B" stroke-width="44"/>
+    <circle cx="266" cy="417" r="56" fill="#FF9F00"/>
+  </g>
 </svg>

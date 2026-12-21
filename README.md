@@ -7,8 +7,10 @@ Design spec: `Publisher/brand/SITE_DESIGN.md` (kept outside this repo) (preview:
 - `<slug>/index.html`: app page. `<slug>/privacy/index.html`: privacy policy (must match the in-app text).
 - `<slug>/theme.css`: optional per-app look (see "Per-app themes" below).
 - `assets/site.css`: shared style (studio tokens, page tokens, header, footer, cards).
-- `assets/r2studio-logo.png` (header, footer, favicon) and `assets/r2studio-logo.svg` (kept for later; its live text
-  changes shape without Segoe UI, so pages use the PNG).
+- Logo (adopted 2026-12-21; masters and colours in `Publisher/brand/logo/`): `assets/r2studio-logo.png` (navy tile, light
+  backgrounds, og:image), `assets/r2studio-logo-on-navy.png` (white tile, for the navy About card and footer),
+  `assets/r2studio-logo.svg` + `favicon-32.png` (favicon), `apple-touch-icon.png`.
+- Palette from the logo: Deep Navy `#13192B`, Mango Gold `#FF9F00` (fills only, never text on light), Warm Light `#F4F5F7`.
 - `break-showdown/fonts/`: Rajdhani WOFF2 files plus `OFL.txt` (SIL Open Font License 1.1). Loaded only by Break Showdown pages.
 
 **Ownership** (full rule: `Publisher/PROFILE.md` (kept outside this repo), "Who owns what on the website"):
