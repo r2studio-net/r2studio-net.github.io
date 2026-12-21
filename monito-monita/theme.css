@@ -1,0 +1,40 @@
+/* Monito-Monita theme, "Parol night". Source: Projects/monito-monita/docs/DESIGN.md sections 2-3 (tokens used by
+   code/src/client/style.css). After site.css, this app only; never header/footer. System fonts (serif for headings).
+   flags.svg, stars.svg: copies of the app's own original art (code/public/assets).
+   Contrast: cream #FFF8EC on night #0E3A2F 11.9:1, on panel #134A3B 9.6:1, on pill (cream 10% over night) 9.0:1;
+   muted #C9D8CF on night 8.5:1, on panel 6.9:1; gold links #F2C14E on night 7.5:1, on panel 6.0:1;
+   white on red #B3122E 6.9:1; pine #17654B on white 7.1:1; ink on gold 10.3:1; pine on #DDF1E6 5.9:1;
+   privacy sheet: ink #1F1A17 on capiz #FFF8EC 16.3:1, links #9B1028 7.4:1. Gold focus ring on night 7.5:1. */
+:root{
+  --mm-night:#0E3A2F;--mm-night-2:#0A2C23;--mm-panel:#134A3B;--mm-cream:#FFF8EC;--mm-muted:#C9D8CF;
+  --mm-ink:#1F1A17;--mm-red:#B3122E;--mm-red-hover:#9A0F27;--mm-red-deep:#6E0A1C;--mm-red-ink:#9B1028;
+  --mm-gold:#F2C14E;--mm-gold-line:rgba(201,150,43,.45);--mm-pine:#17654B;--mm-pine-tint:#DDF1E6;--mm-line:#E8DCC6;
+  --mm-serif:"Iowan Old Style","Palatino Linotype",Georgia,"Noto Serif","Droid Serif",serif;
+  --page-bg:var(--mm-night);--page-text:var(--mm-cream);--page-muted:var(--mm-muted);
+  --page-surface:var(--mm-panel);--page-surface-line:var(--mm-gold-line);--page-shadow:0 10px 30px rgba(0,0,0,.3);
+  --page-link:var(--mm-gold);--page-font-display:var(--mm-serif);--page-h1-weight:800;--page-h-tracking:0;
+  --h2-bar:var(--mm-gold);--focus:var(--mm-gold);--card-radius:20px;
+  --btn-bg:var(--mm-red);--btn-bg-hover:var(--mm-red-hover);--btn-text:#fff;--btn-border:2px solid var(--mm-cream);
+  --btn-shadow:0 4px 0 var(--mm-red-deep);--btn-shadow-hover:0 6px 0 var(--mm-red-deep);
+  --btn-shadow-active:0 1px 0 var(--mm-red-deep);--btn-radius:14px;
+  --soft-bg:#fff;--soft-text:var(--mm-pine);--soft-border:2px solid var(--mm-pine);--soft-bg-hover:var(--mm-pine-tint);
+  --pill-bg:rgba(255,248,236,.1);--pill-text:var(--mm-cream);--pill-border:1px solid rgba(255,248,236,.25);--pill-dot:var(--mm-gold);
+  --step-bg:var(--mm-gold);--step-text:var(--mm-ink);--step-radius:50%;
+  --check-bg:var(--mm-pine-tint);--check-ink:var(--mm-pine);
+  --img-border:1px solid var(--mm-gold-line);--img-shadow:0 10px 30px rgba(0,0,0,.3);--img-radius:20px;
+  --sheet-bg:var(--mm-cream);--sheet-line:var(--mm-line);--marker:var(--mm-red);--code-bg:#F1EADF;
+}
+body{background:radial-gradient(120% 55% at 50% -8%,rgba(242,193,78,.16),transparent 60%),
+  url("stars.svg") 0 0/160px 160px,linear-gradient(180deg,var(--mm-night),var(--mm-night-2)) var(--mm-night-2)}
+main.wrap::before{content:"";display:block;height:20px;background:url("flags.svg") 0 0/96px 20px repeat-x}
+main.wrap .btn.soft{box-shadow:0 3px 0 var(--mm-pine)}
+main.wrap .btn.soft:hover{box-shadow:0 4px 0 var(--mm-pine)}
+main.wrap .hero strong{color:#fff}
+main.wrap > article{color:var(--mm-ink);border-color:var(--mm-gold-line);--page-link:var(--mm-red-ink);--focus:var(--mm-ink)}
+main.wrap > article strong{color:var(--mm-ink)}
+@media (min-width:640px){
+  main.wrap .gallery{grid-template-columns:1fr 1fr}
+  main.wrap .gallery .shot.wide{grid-column:1 / -1}
+  main.wrap .gallery .shot.tall{grid-column:auto;grid-row:auto;height:auto;max-width:300px;justify-self:center}
+}
+@media (forced-colors:active){main.wrap::before{display:none}}
