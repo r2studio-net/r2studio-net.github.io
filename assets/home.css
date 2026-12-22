@@ -1,5 +1,5 @@
 /* R2Studio home page, "sunset" look (2026-12-23). Loaded after site.css by index.html only. No JavaScript, no external requests.
-   Contrast: white on the sky 3.5:1 at the very top (large bold text only) to 4.7:1 behind the small text; night on lime 16:1;
+   Contrast: night on the sky 5:1 or better behind all text; night on lime 16:1;
    night on mango 9:1; white on violet 5:1; #CFC6F2 on the cards 9:1. */
 .home-page{--deep:#1D1047;--violet:#6A4BFF;--mango:#FF9F00;--orange:#FF7A1A;--card:#24145A;--soft:#CFC6F2;--focus:#fff;
   --btn-border:0;--btn-shadow:none;--btn-shadow-hover:none;--btn-shadow-active:none;--btn-bg:var(--lime);--btn-bg-hover:#D8FF74;--btn-text:var(--night);
@@ -9,19 +9,19 @@
 .home-page .wrap{max-width:1200px}
 
 /* the sky: header, headline and the mango sun with the logo inside */
-.sky{position:relative;overflow:hidden;isolation:isolate;text-shadow:0 1px 14px rgba(60,10,40,.35);
-  background:linear-gradient(180deg,#EB5A00,#E84A1C 22%,#D62A78 50%,#6A2BD9 84%,var(--deep))}
-.sky .top{position:relative;background:none}
+.sky{position:relative;overflow:hidden;isolation:isolate;color:var(--night);--focus:var(--night);
+  background:linear-gradient(180deg,#FF8A1F,#FF7A1A 22%,#F2469B 56%,#6A2BD9 84%,var(--deep))}
+.sky .top{position:relative;background:none;--focus:var(--night)}
+.sky .top,.sky .top .wrap > a.brand,.sky .nav a{color:var(--night)}
 .sky .brand img{content:normal}
 .sky .brand,.sky .nav a{font-size:1.1875rem}
-.sky .btn{text-shadow:none}
 .sky-text{padding:64px 0 270px;width:min(600px,52%)}
 .sky h1{font-size:clamp(2.375rem,5.2vw,4.125rem);line-height:1.1;letter-spacing:-.025em;font-weight:800;text-wrap:pretty}
 .sky .lead{margin-top:18px;max-width:34em;font-size:clamp(1.125rem,1.7vw,1.3125rem);font-weight:600;line-height:1.5}
 .acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
 .sky .btn{background:var(--night);color:#fff}
-.sky .btn.line{background:rgba(15,8,38,.28);box-shadow:inset 0 0 0 2px #fff}
-@media (hover:hover){.sky .btn:hover{background:#2A1A5E}.home-page .btn.ghost:hover{background:rgba(255,255,255,.24)}}
+.sky .btn.line{background:rgba(255,255,255,.4);color:var(--night)}
+@media (hover:hover){.sky .btn:hover{background:#2A1A5E}.sky .btn.line:hover{background:rgba(255,255,255,.6)}.home-page .btn.ghost:hover{background:rgba(255,255,255,.24)}}
 .sun{position:absolute;z-index:-2;right:max(6%,calc(50% - 560px));bottom:112px;width:clamp(250px,33vw,420px);aspect-ratio:1;border-radius:50%;
   background:var(--mango);box-shadow:0 0 0 26px rgba(255,190,80,.28),0 0 0 58px rgba(255,190,80,.14)}
 .sun img{position:absolute;left:25%;top:17%;width:50%;height:auto}
