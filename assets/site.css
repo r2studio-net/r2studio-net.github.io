@@ -52,7 +52,7 @@ a{color:var(--coral-ink);text-decoration-thickness:2px;text-underline-offset:3px
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
 .brand,.top .wrap > a:first-child{display:flex;align-items:center;gap:0;color:#fff;text-decoration:none;
   font-weight:800;font-size:1.25rem;letter-spacing:-.01em}
-.brand img{display:block;width:36px;height:36px;border-radius:8px;margin-right:10px;content:url("r2studio-logo-on-navy.png")} /* white tile on the dark header; gap:0 keeps "R2Studio" one word */
+.brand img{display:block;width:36px;height:36px;border-radius:8px;margin-right:10px;content:url("r2studio-logo-on-navy.png")} /* white tile on the dark header; gap:0, so the space in "R2 Studio" is an &nbsp; */
 .brand .two{color:inherit} /* the wordmark is one colour */
 .nav{display:flex;gap:4px}
 .nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:#fff;

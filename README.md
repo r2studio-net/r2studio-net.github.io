@@ -1,4 +1,4 @@
-# R2Studio website (GitHub Pages)
+# R2 Studio website (GitHub Pages)
 
 Live at https://r2studio.net/ once pushed. Plain HTML and CSS, no build step, no JavaScript, no external requests.
 Design spec: `Publisher/brand/SITE_DESIGN.md` (kept outside this repo) (preview: `brand\site-mockup.html`).
@@ -70,7 +70,7 @@ Rules (for every app, now and later):
    `--sheet-*`, `--h2-bar`, `--focus`, `--card-radius`, `--marker`, `--code-bg`; defaults in `site.css`) plus the app's own
    `--<prefix>-*` variables, in `:root`.
 2. Every extra selector starts with `main.wrap` (or is `body` for the page background). **Never style `.top`, `header`,
-   `footer`, `.site-footer`, or studio tokens** (`--ink`, `--cream`, `--coral`…). The header and footer stay R2Studio.
+   `footer`, `.site-footer`, or studio tokens** (`--ink`, `--cream`, `--coral`…). The header and footer stay R2 Studio.
 3. Take colours, fonts and shapes from the app's real source (CSS, Compose theme, DESIGN.md) and cite the file at the top.
 4. Fonts: system fonts, or the app's own self-hosted font files with their licence file in `<slug>/fonts/`. Never Google Fonts or a CDN.
 5. Privacy pages: themed accents only (headings, markers, links, sheet colour). Body text stays in the system font at
