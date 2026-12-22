@@ -6,7 +6,9 @@ Design spec: `Publisher/brand/SITE_DESIGN.md` (kept outside this repo) (preview:
 - `index.html`: home page; one card snippet per app between the `APPS` comments.
 - `<slug>/index.html`: app page. `<slug>/privacy/index.html`: privacy policy (must match the in-app text).
 - `<slug>/theme.css`: optional per-app look (see "Per-app themes" below).
-- `assets/site.css`: shared style (studio tokens, page tokens, header, footer, cards).
+- `assets/site.css`: shared style (studio tokens, page tokens, header, footer, app and privacy pages).
+- `assets/home.css`: home page only, the "sunset" look (2026-12-23): sky, mango sun with the logo, app cards, about box.
+- `assets/r2studio-symbol-sun.png`: the navy R2 with a white sun, for use on mango only (the gold sun would vanish there).
 - Logo (adopted 2026-12-21; masters and colours in `Publisher/brand/logo/`): `assets/r2studio-logo.png` (navy tile, light
   backgrounds, og:image), `assets/r2studio-logo-on-navy.png` (white tile, for the navy About card and footer),
   `favicon-32.png` (favicon; Gemini artwork, no SVG master), `apple-touch-icon.png`.
@@ -28,40 +30,27 @@ A new app adds its two links (app page and privacy page) to the footer of **ever
 ## App card snippet (home page)
 
 Paste one snippet per app between `<!-- APPS -->` and `<!-- /APPS -->` in `index.html`. It needs nothing else (all styling
-is in `site.css`, glyphs are inline, no scripts, no inline styles). Paths are relative to the site root. Replace only the `{…}` parts.
+is in `home.css`, glyphs are inline, no scripts, no inline styles). Paths are relative to the site root. Replace only the `{…}` parts.
 
 ```html
 <!-- CARD {slug} (owner: {Web|Mobile} team) -->
 <article class="app-card">
   <div class="app-art"><img src="{slug}/{art file}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async"></div>
   <div class="app-body">
-    <div class="app-head">
-      <img class="app-icon" src="{slug}/icon.png" alt="" width="88" height="88" loading="lazy" decoding="async">
-      <div class="badges">
-        {PLATFORM BADGE}
-        {STATUS BADGE}
-      </div>
-    </div>
+    {STATUS BADGE}
     <h3><a href="{slug}/">{App name}</a></h3>
     <p>{One line, written by the owning team}</p>
-    <div class="app-actions">
-      {OPTIONAL: <a class="btn btn-sm" href="{live URL}">Play now</a>}
-      <span class="more" aria-hidden="true">View app →</span>
-    </div>
+    <div class="app-actions">{BUTTON}</div>
   </div>
 </article>
 <!-- /CARD {slug} -->
 ```
 
-Platform badges (pick one):
+Button: a live app gets `<a class="btn" href="{live URL}">Play now</a><span class="more" aria-hidden="true">View app →</span>`;
+an app that is not out yet gets `<a class="btn ghost" href="{slug}/">See the app</a>`. Pictures are shown at 2:1.
 
-```html
-<span class="badge b-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Android</span>
-<span class="badge b-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>Web</span>
-```
-
-Status badges (pick one): `<span class="badge b-soon">Coming soon</span>` or `<span class="badge b-live">Live</span>`.
-The Android badge uses a phone outline, never the Android robot (brand guard and Google trademark rules).
+Status badges (pick one): `<span class="badge b-soon">Coming soon</span>` or `<span class="badge b-live">Live now</span>`.
+Never use the Android robot (brand guard and Google trademark rules).
 The whole card is clickable through the title link; the optional button stays clickable on top of it.
 
 ## Follow and tip links (prepared, off)

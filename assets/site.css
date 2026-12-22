@@ -5,6 +5,8 @@
   /* 2026-12-21 palette from the logo (Publisher/brand/logo/README.md): Deep Navy #13192B, Mango Gold #FF9F00,
      Crisp White, Warm Light #F4F5F7. Token names kept so app themes still work; "coral" now means the gold accent.
      Gold is a fill only: gold text on light is 1.9:1, so text accents use --coral-ink (5.6:1). */
+  /* 2026-12-23 "sunset" look: dark purple header and footer here; the home page colours are in home.css */
+  --night:#0F0826;--lime:#C8FF3E;
   --ink:#13192B;--ink-2:#1F2740;--muted:#545B70;--cream:#F4F5F7;--line:#DDE0E8;
   --coral:#FF9F00;--coral-hover:#FFB23D;--coral-ink:#8F5400;--coral-soft:#FFB547;
   --mango:#FF9F00;--mango-tint:#FFF0D6;--mango-hl:#FFD98A;--sun:#FF9F00;
@@ -45,17 +47,17 @@ a{color:var(--coral-ink);text-decoration-thickness:2px;text-underline-offset:3px
 @media (min-width:640px){.wrap{padding:0 32px}}
 
 /* header (same on every page; themes never restyle it) */
-.top{position:sticky;top:0;z-index:10;background:rgba(244,245,247,.96);border-bottom:1px solid var(--line);
-  font-family:var(--font-sans);color:var(--ink);--focus:var(--ink)}
+.top{position:sticky;top:0;z-index:10;background:var(--night);
+  font-family:var(--font-sans);color:#fff;--focus:#fff}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
-.brand,.top .wrap > a:first-child{display:flex;align-items:center;gap:0;color:var(--ink);text-decoration:none;
+.brand,.top .wrap > a:first-child{display:flex;align-items:center;gap:0;color:#fff;text-decoration:none;
   font-weight:800;font-size:1.25rem;letter-spacing:-.01em}
-.brand img{display:block;width:36px;height:36px;border-radius:8px;margin-right:10px} /* gap:0 keeps "R2Studio" one word */
+.brand img{display:block;width:36px;height:36px;border-radius:8px;margin-right:10px;content:url("r2studio-logo-on-navy.png")} /* white tile on the dark header; gap:0 keeps "R2Studio" one word */
 .brand .two{color:inherit} /* the wordmark is one colour */
 .nav{display:flex;gap:4px}
-.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:var(--ink);
-  font-weight:700;font-size:1rem;text-decoration:none}
-.nav a:hover{background:var(--mango-tint)}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:#fff;
+  font-weight:700;font-size:1.0625rem;text-decoration:none}
+.nav a:hover{background:rgba(255,255,255,.16)}
 @media (min-width:960px){.top .wrap{min-height:64px}.brand img{width:40px;height:40px}}
 @media (max-width:359px){.nav a:first-child{display:none}}
 
@@ -83,111 +85,8 @@ a{color:var(--coral-ink);text-decoration-thickness:2px;text-underline-offset:3px
 .b-soon::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mango)}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(18,163,127,.55)}70%{box-shadow:0 0 0 7px rgba(18,163,127,0)}100%{box-shadow:0 0 0 0 rgba(18,163,127,0)}}
 
-/* home: hero */
-.home-hero{padding:40px 0 56px}
-.home-hero .wrap{display:grid;gap:36px;align-items:center}
-@media (min-width:960px){.home-hero{padding:72px 0 96px}.home-hero .wrap{grid-template-columns:1.1fr .9fr;gap:48px}}
-.chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--ink);border-radius:999px;
-  padding:5px 14px 5px 8px;font-weight:700;font-size:.875rem}
-.chip svg{display:block;width:22px;height:22px;color:var(--coral-ink)}
-.home-hero h1{font-size:clamp(2.375rem,1.5rem + 3.4vw,4.25rem);line-height:1.05;letter-spacing:-.03em;font-weight:800;
-  margin:20px 0 16px;text-wrap:balance}
-.hl{background:linear-gradient(transparent 62%,var(--mango-hl) 62%,var(--mango-hl) 92%,transparent 92%);padding:0 .06em}
-.lead{font-size:clamp(1.125rem,1rem + .5vw,1.3125rem);line-height:1.55;color:var(--muted);max-width:36ch;margin:0 0 28px}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px 16px}
-.cta-row .btn,.app-actions .btn,.contact-action .btn{margin:0}
-.hero-art{position:relative;width:min(100%,260px);aspect-ratio:1;margin:0 auto}
-@media (min-width:640px){.hero-art{width:min(100%,360px)}}
-@media (min-width:960px){.hero-art{width:min(100%,420px)}}
-.hero-art .blob{position:absolute;inset:6%;border-radius:50%;background:var(--mango-tint)}
-.hero-art .confetti{position:absolute;inset:0;width:100%;height:100%}
-.hero-art .logo{position:absolute;left:19%;top:19%;width:62%;height:62%;transform:rotate(-6deg);border-radius:22%;
-  box-shadow:0 24px 48px rgba(19,25,43,.28)}
-.hero-art .ic{position:absolute;width:24%;height:24%;border-radius:22%;border:4px solid #fff;background:#fff;
-  box-shadow:0 0 0 2px var(--ink),0 10px 20px rgba(19,25,43,.18);animation:float 6s ease-in-out infinite}
-.hero-art .ic-mt{right:3%;top:5%;--r:9deg;transform:rotate(9deg)}
-.hero-art .ic-bs{left:1%;bottom:8%;--r:-10deg;transform:rotate(-10deg);animation-delay:-3s}
-@keyframes float{0%,100%{transform:rotate(var(--r)) translateY(0)}50%{transform:rotate(var(--r)) translateY(-6px)}}
-
-/* home: sections and value tiles */
-.section{padding:clamp(56px,8vw,104px) 0}
-.home-hero + .section{padding-top:0}
-.eyebrow{font-size:.8125rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--coral-ink);margin:0 0 8px}
-.h2{font-size:clamp(1.75rem,1.2rem + 1.8vw,2.625rem);line-height:1.15;letter-spacing:-.02em;font-weight:800;margin:0 0 12px;text-wrap:balance}
-.section-lead{color:var(--muted);max-width:56ch;margin:0 0 32px}
-.values{display:grid;gap:16px;margin-top:28px}
-@media (min-width:760px){.values{grid-template-columns:repeat(3,1fr);gap:24px}}
-.value{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--sh-1)}
-.vi{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:16px}
-.vi svg{display:block;width:26px;height:26px}
-.vi.c{background:var(--mango-tint);color:var(--coral-ink)}.vi.n{background:var(--ink);color:var(--cream)}.vi.m{background:var(--mango);color:var(--ink)}
-.value h3{font-size:1.25rem;line-height:1.2;font-weight:800;margin:0 0 6px}
-.value p{color:var(--muted)}
-
-/* home: app cards (snippet in README.md) */
-.apps{display:grid;gap:28px}
-@media (min-width:800px){.apps{grid-template-columns:1fr 1fr;gap:32px}}
-.app-card{position:relative;display:flex;flex-direction:column;background:#fff;border:2px solid var(--ink);border-radius:28px;
-  box-shadow:6px 6px 0 var(--ink);overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
-@media (hover:hover){.app-card:hover{transform:translate(-3px,-3px) rotate(-.6deg);box-shadow:9px 9px 0 var(--ink)}
-  .app-card:nth-child(even):hover{transform:translate(-3px,-3px) rotate(.6deg)}}
-.app-card:focus-within{outline:3px solid var(--coral-ink);outline-offset:4px}
-.app-card h3 a:focus-visible{outline:none}
-.app-art{aspect-ratio:2/1;border-bottom:2px solid var(--ink);overflow:hidden}
-.app-art img{display:block;width:100%;height:100%;object-fit:cover}
-.app-body{display:flex;flex-direction:column;gap:10px;flex:1;padding:0 20px 20px}
-@media (min-width:640px){.app-body{padding:0 24px 24px}}
-.app-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:-40px}
-.app-icon{display:block;width:88px;height:88px;flex:none;border-radius:22px;border:4px solid #fff;background:#fff;position:relative;
-  box-shadow:0 0 0 2px var(--ink),0 8px 16px rgba(19,25,43,.18)}
-.badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;padding-bottom:2px}
-.app-card h3{font-size:1.625rem;line-height:1.2;font-weight:800;letter-spacing:-.02em;margin-top:6px}
-.app-card h3 a{color:var(--ink);text-decoration:none}
-.app-card h3 a::after{content:"";position:absolute;inset:0;z-index:1}
-.app-card p{color:var(--muted)}
-.app-actions{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
-.app-actions .btn{position:relative;z-index:2}
-.more{font-weight:800;color:var(--coral-ink)}
-.idea{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;border:2px dashed var(--disabled-line);
-  border-radius:24px;padding:20px 24px;color:var(--muted)}
-.idea strong{color:var(--ink)}
-.idea a{font-weight:800}
-/* legacy card (old markup keeps looking tidy) */
-.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;margin:16px 0;display:flex;gap:18px;align-items:center}
-.card img{width:72px;height:72px;border-radius:18px;flex:none}
-.card h2{margin:0 0 4px;font-size:1.25rem}.card p{margin:0;color:var(--muted)}
-
-/* home: wave + about (navy) */
-.wave{display:block;width:100%;height:32px;margin-bottom:-1px}
-.wave.flip{transform:rotate(180deg);margin:-1px 0 0}
-@media (min-width:960px){.wave{height:48px}}
-.about{background:var(--ink);color:var(--on-navy);--focus:var(--cream)}
-.about .eyebrow{color:var(--mango)}
-.about .h2{color:var(--cream)}
-.about a{color:var(--coral-soft)}
-.about-grid{display:grid;gap:32px;align-items:center}
-@media (min-width:960px){.about-grid{grid-template-columns:1.2fr .8fr;gap:64px}}
-.about-text p{max-width:58ch;margin-top:16px}
-.facts{background:var(--ink-2);border-radius:24px;padding:24px}
-.facts img{display:block;width:64px;height:64px;border-radius:14px;box-shadow:0 0 0 2px rgba(244,245,247,.25);margin-bottom:12px}
-.facts dl{margin:0}
-.facts .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid rgba(244,245,247,.12)}
-.facts dt{color:var(--on-navy-muted)}
-.facts dd{margin:0;color:var(--cream);font-weight:800;text-align:right}
-.facts dd.zero{color:var(--mango);font-size:1.5rem;line-height:1}
-
-/* home: contact */
-.contact-card{background:#fff;border:2px solid var(--ink);border-radius:32px;box-shadow:8px 8px 0 var(--coral);
-  padding:clamp(28px,5vw,56px);display:grid;gap:24px;align-items:center}
-@media (min-width:960px){.contact-card{grid-template-columns:1.4fr 1fr;gap:48px}}
-.mail-ic{width:56px;height:56px;border-radius:50%;background:var(--coral);color:var(--ink);display:grid;place-items:center;margin-bottom:16px}
-.mail-ic svg{display:block;width:28px;height:28px}
-.contact-card p{color:var(--muted);margin-top:8px;max-width:52ch}
-.contact-action{display:grid;gap:12px;justify-items:start}
-.addr{font-size:1.125rem;font-weight:800;color:var(--ink);overflow-wrap:anywhere}
-
 /* footer (same on every page; the plain old <footer> markup still works) */
-footer{background:var(--ink);color:var(--on-navy-muted);font:400 .9375rem/1.6 var(--font-sans);padding:56px 0 32px;--focus:var(--cream)}
+footer{background:var(--night);color:var(--on-navy-muted);font:400 .9375rem/1.6 var(--font-sans);padding:56px 0 32px;--focus:var(--cream)}
 .footer-grid{display:grid;gap:28px 32px;grid-template-columns:1fr 1fr}
 .footer-brand{grid-column:1 / -1}
 @media (min-width:960px){.footer-grid{grid-template-columns:1.6fr 1fr 1fr 1fr}.footer-brand{grid-column:auto}}
@@ -248,4 +147,4 @@ article a{overflow-wrap:anywhere}
 
 /* reduced motion */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
-  .app-card:hover,.btn:hover,.btn:active{transform:none!important}}
+  .btn:hover,.btn:active{transform:none!important}}

@@ -1,0 +1,72 @@
+/* R2Studio home page, "sunset" look (2026-12-23). Loaded after site.css by index.html only. No JavaScript, no external requests.
+   Contrast: white on the sky 3.5:1 at the very top (large bold text only) to 4.7:1 behind the small text; night on lime 16:1;
+   night on mango 9:1; white on violet 5:1; #CFC6F2 on the cards 9:1. */
+.home-page{--deep:#1D1047;--violet:#6A4BFF;--mango:#FF9F00;--orange:#FF7A1A;--card:#24145A;--soft:#CFC6F2;--focus:#fff;
+  --btn-border:0;--btn-shadow:none;--btn-shadow-hover:none;--btn-shadow-active:none;--btn-bg:var(--lime);--btn-bg-hover:#D8FF74;--btn-text:var(--night);
+  background:var(--night);color:#fff}
+.home-page .btn{margin:0;min-height:52px;padding:10px 28px}
+.home-page .btn.ghost{background:rgba(255,255,255,.14);color:#fff}
+.home-page .wrap{max-width:1200px}
+
+/* the sky: header, headline and the mango sun with the logo inside */
+.sky{position:relative;overflow:hidden;isolation:isolate;text-shadow:0 1px 14px rgba(60,10,40,.35);
+  background:linear-gradient(180deg,#EB5A00,#E84A1C 22%,#D62A78 50%,#6A2BD9 84%,var(--deep))}
+.sky .top{position:relative;background:none}
+.sky .brand img{content:normal}
+.sky .brand,.sky .nav a{font-size:1.1875rem}
+.sky .btn{text-shadow:none}
+.sky-text{padding:64px 0 270px;width:min(600px,52%)}
+.sky h1{font-size:clamp(2.375rem,5.2vw,4.125rem);line-height:1.1;letter-spacing:-.025em;font-weight:800;text-wrap:pretty}
+.sky .lead{margin-top:18px;max-width:34em;font-size:clamp(1.125rem,1.7vw,1.3125rem);font-weight:600;line-height:1.5}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
+.sky .btn{background:var(--night);color:#fff}
+.sky .btn.line{background:rgba(15,8,38,.28);box-shadow:inset 0 0 0 2px #fff}
+@media (hover:hover){.sky .btn:hover{background:#2A1A5E}.home-page .btn.ghost:hover{background:rgba(255,255,255,.24)}}
+.sun{position:absolute;z-index:-2;right:max(6%,calc(50% - 560px));bottom:112px;width:clamp(250px,33vw,420px);aspect-ratio:1;border-radius:50%;
+  background:var(--mango);box-shadow:0 0 0 26px rgba(255,190,80,.28),0 0 0 58px rgba(255,190,80,.14)}
+.sun img{position:absolute;left:25%;top:17%;width:50%;height:auto}
+.hills{position:absolute;z-index:-1;left:0;bottom:-1px;width:100%;height:250px;display:block}
+
+/* apps */
+.home-page .h2{font-size:clamp(1.75rem,3.2vw,2.625rem);line-height:1.1;letter-spacing:-.025em;font-weight:800;margin:0}
+.apps-sec{padding-block:26px 0}
+.apps{display:grid;gap:24px;margin-top:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.app-card{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:24px;background:var(--card);
+  border:1px solid rgba(255,255,255,.14);transition:transform .18s ease}
+@media (hover:hover){.app-card:hover{transform:translateY(-4px)}}
+.app-card:focus-within{outline:3px solid var(--lime);outline-offset:4px}
+.app-card h3 a:focus-visible{outline:none}
+.app-art img{display:block;width:100%;aspect-ratio:2/1;height:auto;object-fit:cover}
+.app-body{display:flex;flex-direction:column;align-items:flex-start;gap:10px;flex:1;padding:22px}
+.home-page .badge{font-size:.875rem;padding:8px 13px}
+.home-page .badge::before{content:none}
+.home-page .b-live{background:var(--lime);color:var(--night)}
+.home-page .b-soon{background:var(--orange);color:var(--night)}
+.app-card h3{font-size:1.5625rem;line-height:1.1;font-weight:800;letter-spacing:-.025em}
+.app-card h3 a{color:#fff;text-decoration:none}
+.app-card h3 a::after{content:"";position:absolute;inset:0;z-index:1} /* the whole card opens the app page */
+.app-card p{color:var(--soft)}
+.app-actions{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+.app-actions .btn{position:relative;z-index:2}
+.more{font-weight:800;color:#fff}
+.idea{margin-top:24px;padding:20px 24px;border-radius:24px;border:2px dashed rgba(255,255,255,.3);color:var(--soft)}
+.idea strong{color:#fff}.idea a{color:var(--lime);font-weight:800}
+
+/* about + contact */
+.about-sec{padding-block:clamp(48px,7vw,92px)}
+.me{background:var(--violet);border-radius:32px;padding:clamp(28px,5vw,60px);display:grid;gap:32px;align-items:center}
+@media (min-width:800px){.me{grid-template-columns:1.5fr .5fr}}
+.me p{margin-top:12px;max-width:62ch}
+.me p a{color:#fff;font-weight:700}
+.me .btn{background:var(--mango);color:var(--night)}
+@media (hover:hover){.me .btn:hover{background:#FFB23D}}
+.me .addr{font-weight:700;overflow-wrap:anywhere}
+.zeros{display:flex;gap:32px;font-weight:700}
+.zeros b{display:block;font-size:4.75rem;line-height:1;letter-spacing:-.04em;color:var(--lime)}
+
+@media (max-width:799px){
+  .sky-text{padding:20px 0 376px;width:auto}
+  .sun{width:250px;right:calc(50% - 125px);bottom:72px;box-shadow:0 0 0 18px rgba(255,190,80,.28),0 0 0 40px rgba(255,190,80,.14)}
+  .hills{height:170px}
+}
+@media (prefers-reduced-motion:reduce){.app-card:hover{transform:none}}
