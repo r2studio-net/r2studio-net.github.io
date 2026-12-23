@@ -83,7 +83,7 @@ export const dayText = (d) => { const [y, m, n] = parts(d); return `${m} ${n}, $
 const period = (from, to) => { const [ay, am] = parts(from), [by, bm] = parts(to); return ay !== by ? `${am} ${ay} to ${bm} ${by}` : am !== bm ? `${am} to ${bm} ${by}` : `${bm} ${by}`; };
 const dial = (v) => [String(Math.floor(v / 1000)).padStart(5, "0"), String(v % 1000).padStart(3, "0").replace(/0+$/, "")];
 
-/** Everything the page shows, as plain text, in the app's order. */
+/** Everything the page shows, in the app's own words. page.js decides the order. */
 export function words(b, taglish) {
   const t = (en, tl) => (taglish ? tl : en);
   const unit = b.u === "P" ? "kWh" : "m³";
@@ -100,28 +100,28 @@ export function words(b, taglish) {
   const top = b.x?.[0] === "R" ? "9".repeat(b.x[1]) : "";
 
   const rounded = divide(price * big(usage), 100000n) === big(usageCost) ? "" : t(" (price is rounded)", " (na-round ang presyo)");
-  const sums = [
-    [t(`Price per ${unit}`, `Presyo bawat ${unit}`), `Main bill ${money(bill)} ÷ main meter ${units(mainUsage)} ${unit}`, priceText],
-    [t("Your usage", "Gamit mo"), `${used} × ${priceText}${rounded}`, money(usageCost)],
-  ];
+  const priceSum = [t(`Price per ${unit}`, `Presyo bawat ${unit}`), `Main bill ${money(bill)} ÷ main meter ${units(mainUsage)} ${unit}`, priceText];
+  const sums = [[t("Your usage", "Gamit mo"), `${used} × ${priceText}${rounded}`, money(usageCost), usageCost]];
   if (rule === "U" || rule === "E") {
     const how = rule === "E" ? t(`split equally by ${rooms} ${rooms === 1 ? "room" : "rooms"}`, `hinati nang pantay sa ${rooms} kuwarto`) : t("split by usage", "hinati ayon sa gamit");
-    sums.push([t("Shared areas", "Common area"), t(`${units(gapUsage)} ${unit} of shared use = ${money(gapCost)}, ${how}`, `${units(gapUsage)} ${unit} sa common area = ${money(gapCost)}, ${how}`), money(shared)]);
+    sums.push([t("Shared areas", "Common area"), t(`${units(gapUsage)} ${unit} of shared use = ${money(gapCost)}, ${how}`, `${units(gapUsage)} ${unit} sa common area = ${money(gapCost)}, ${how}`), money(shared), shared]);
   }
 
   const notes = [];
   if (rule === "O") notes.push(t("Shared areas (hallway, pump) aren't included. The owner pays those.", "Hindi kasama ang common area (hallway, pump). Sagot iyon ng may-ari."));
   if (rule === "N") notes.push(t("Shared areas aren't added to this room.", "Walang idinagdag na common area sa kuwartong ito."));
-  if (b.u === "W") notes.push(t("Water prices can rise with usage. This uses the average price on the main bill.", "Puwedeng tumaas ang presyo ng tubig habang lumalaki ang gamit. Average na presyo ng main bill ang ginamit dito."));
-  notes.push(t("Worked out from the main bill and meter readings. Not an official bill or receipt.", "Kinuwenta mula sa main bill at mga reading. Hindi ito opisyal na bill o resibo."));
+  const small = [];
+  if (b.u === "W") small.push(t("Water prices can rise with usage. This uses the average price on the main bill.", "Puwedeng tumaas ang presyo ng tubig habang lumalaki ang gamit. Average na presyo ng main bill ang ginamit dito."));
+  const official = t("Worked out from the main bill and meter readings. Not an official bill or receipt.", "Kinuwenta mula sa main bill at mga reading. Hindi ito opisyal na bill o resibo.");
 
   return {
-    room: b.r, place: b.p, total, readings, used, sums, notes,
+    room: b.r, place: b.p, total, readings, used, sums, priceSum, notes, small, official,
     what: `${t("Your share", "Share mo")}: ${b.u === "P" ? t("electricity", "kuryente") : t("water", "tubig")}, ${period(from, to)}`,
     corrected: b.c === undefined ? "" : t(`Corrected ${dayText(b.c)}. Please ignore the earlier picture or link.`, `Itinama noong ${dayText(b.c)}. Huwag nang gamitin ang naunang larawan o link.`),
     rolled: top && t(`The meter passed ${top} and restarted at 0.`, `Lumampas ang metro sa ${top} at bumalik sa 0.`),
     usedLabel: t("You used", "Nagamit mo"), share: t("Your share", "Share mo"), part: usage / mainUsage,
     percent: t(`${percentOf(usage, mainUsage)}% of everything the main meter counted`, `${percentOf(usage, mainUsage)}% ng lahat ng nabilang ng main meter`),
+    to: t("to", "hanggang"), full: t("See the full working", "Tingnan ang buong kuwenta"),
     why: b.m.length > 1 ? change(b.m[0], b.m[1], unit, t) : null,
     graphTitle: t("Your share each month", "Share mo bawat buwan"),
     graph: b.m.map((m) => ({ value: m[3] + m[4], label: money(Math.floor((m[3] + m[4] + 50) / 100) * 100).slice(0, -3), month: parts(m[1])[1], year: parts(m[1])[0] })).reverse(),
@@ -144,16 +144,19 @@ function change(now, before, unit, t) {
 
   const sums = [];
   if (byUsage) sums.push([usage > usage0 ? t("You used more", "Mas marami ang nagamit mo") : t("You used less", "Mas kaunti ang nagamit mo"),
-    t(`${units(usage0)} before, ${units(usage)} ${unit} now`, `${units(usage0)} dati, ${units(usage)} ${unit} ngayon`), signed(byUsage)]);
+    t(`${units(usage0)} before, ${units(usage)} ${unit} now`, `${units(usage0)} dati, ${units(usage)} ${unit} ngayon`), signed(byUsage), byUsage, usage > usage0 ? t("you used more", "mas marami ang nagamit mo") : t("you used less", "mas kaunti ang nagamit mo")]);
   if (byPrice) sums.push([latest >= old ? t("The price went up", "Tumaas ang presyo") : t("The price went down", "Bumaba ang presyo"),
-    t(`${rateText(old)} before, ${rateText(latest)} per ${unit} now`, `${rateText(old)} dati, ${rateText(latest)} bawat ${unit} ngayon`), signed(byPrice)]);
-  if (byShared) sums.push([t("Shared areas", "Common area"), t(`${money(shared0)} before, ${money(shared)} now`, `${money(shared0)} dati, ${money(shared)} ngayon`), signed(byShared)]);
+    t(`${rateText(old)} before, ${rateText(latest)} per ${unit} now`, `${rateText(old)} dati, ${rateText(latest)} bawat ${unit} ngayon`), signed(byPrice), byPrice, latest >= old ? t("the price went up", "tumaas ang presyo") : t("the price went down", "bumaba ang presyo")]);
+  if (byShared) sums.push([t("Shared areas", "Common area"), t(`${money(shared0)} before, ${money(shared)} now`, `${money(shared0)} dati, ${money(shared)} ngayon`), signed(byShared), byShared, byShared > 0 ? t("shared areas cost more", "mas mataas ang common area") : t("shared areas cost less", "mas mababa ang common area")]);
 
+  // The reason that moved the total the most, in the direction it went.
+  const main = sums.filter((s) => s[3] * total > 0).sort((a, b) => Math.abs(b[3]) - Math.abs(a[3]))[0];
+  const priceNote = byPrice ? t("The price is the whole bill ÷ everyone's usage. It can change with the company's rates or the building's total usage.", "Ang presyo ay buong bill ÷ gamit ng lahat. Puwede itong magbago dahil sa singil ng kompanya o sa kabuuang gamit ng bahay.") : "";
   const notes = [], days = to - from, days0 = to0 - from0;
   if (Math.abs(days - days0) > 3) notes.push(t(`This bill covers ${days} days; the last one covered ${days0}.`, `${days} araw ang sakop ng bill na ito; ${days0} ang nakaraan.`));
-  if (byPrice) notes.push(t("The price is the whole bill ÷ everyone's usage. It can change with the company's rates or the building's total usage.", "Ang presyo ay buong bill ÷ gamit ng lahat. Puwede itong magbago dahil sa singil ng kompanya o sa kabuuang gamit ng bahay."));
   return {
     title: total > 0 ? t(`${size} more than the last bill`, `${size} na mas mataas sa huling bill`) : total < 0 ? t(`${size} less than the last bill`, `${size} na mas mababa sa huling bill`) : t("Same as the last bill", "Pareho sa huling bill"),
-    last: `(${period(from0, to0)})`, sums, notes,
+    last: `(${period(from0, to0)})`, sums, notes, priceNote, way: Math.sign(total), main: main ? t(`Main reason: ${main[4]}.`, `Pangunahing dahilan: ${main[4]}.`) : "",
+    heading: t("Why it changed", "Bakit nagbago"),
   };
 }
