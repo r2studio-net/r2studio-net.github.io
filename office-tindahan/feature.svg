@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" font-family="'Segoe UI',system-ui,Roboto,'Helvetica Neue',Arial,sans-serif">
+<!-- Original art for Office Tindahan. Colours and awning from code/src/client/style.css and code/public/icon.svg -->
+<rect width="1200" height="600" fill="#ffc926"/>
+<g fill="#fff"><path d="M0 0h1200v80H0z"/><circle cx="150" cy="80" r="50"/><circle cx="350" cy="80" r="50"/><circle cx="550" cy="80" r="50"/><circle cx="750" cy="80" r="50"/><circle cx="950" cy="80" r="50"/><circle cx="1150" cy="80" r="50"/></g>
+<g fill="#c42d1a"><path d="M0 0h100v80H0zM200 0h100v80H200zM400 0h100v80H400zM600 0h100v80H600zM800 0h100v80H800zM1000 0h100v80H1000z"/><circle cx="50" cy="80" r="50"/><circle cx="250" cy="80" r="50"/><circle cx="450" cy="80" r="50"/><circle cx="650" cy="80" r="50"/><circle cx="850" cy="80" r="50"/><circle cx="1050" cy="80" r="50"/></g>
+<g fill="#17224d"><text x="70" y="315" font-size="80" font-weight="800">Office Tindahan</text><text x="72" y="390" font-size="44" font-weight="700">Scan. Pick. Pay. Take.</text><text x="72" y="450" font-size="32">An honesty store for office stalls</text></g>
+<rect x="800" y="180" width="300" height="480" rx="38" fill="#17224d"/>
+<rect x="816" y="196" width="268" height="460" rx="24" fill="#fff"/>
+<rect x="832" y="216" width="110" height="112" rx="14" fill="#d5bde6"/><ellipse cx="887" cy="272" rx="44" ry="32" fill="#f7f4fb"/><g fill="#7d2db8"><ellipse cx="873" cy="268" rx="17" ry="12"/><ellipse cx="901" cy="268" rx="17" ry="12"/><ellipse cx="887" cy="281" rx="17" ry="12"/></g>
+<rect x="958" y="216" width="110" height="112" rx="14" fill="#e6d7bb"/><ellipse cx="1013" cy="272" rx="44" ry="32" fill="#f9f7f2"/><g fill="#b8852c"><ellipse cx="999" cy="272" rx="17" ry="13"/><ellipse cx="1027" cy="272" rx="17" ry="13"/></g>
+<g fill="#17224d" font-size="28" font-weight="800"><text x="836" y="364">₱25</text><text x="962" y="364">₱40</text></g>
+<g fill="#e9edf8"><rect x="832" y="380" width="110" height="38" rx="10"/><rect x="958" y="380" width="110" height="38" rx="10"/></g>
+<rect x="832" y="446" width="236" height="64" rx="14" fill="#c42d1a"/><text x="950" y="488" font-size="29" font-weight="700" fill="#fff" text-anchor="middle">I've paid</text>
+</svg>

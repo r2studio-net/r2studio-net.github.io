@@ -1,0 +1,26 @@
+/* Office Tindahan page theme. Source: Projects/office-tindahan/code/src/client/style.css (:root, .sign, .act, .awn).
+   Loaded after site.css on this app's pages only. Never styles the header or footer. System fonts.
+   Contrast: ink #17224D on page #E6EAF5 12.7:1, on white 15.3:1, on yellow #FFC926 9.9:1; muted #525C80 on page 5.4:1,
+   on white 6.6:1, on the "Coming soon" button #E9EDF8 5.6:1; white on ink 15.3:1; green #14663F on #DCF3E6 6:1. */
+:root{
+  --ot-ink:#17224D;--ot-soft:#525C80;--ot-line:#D5DAEA;--ot-bg:#E6EAF5;--ot-sun:#FFC926;--ot-red:#C42D1A;--ot-pale:#E9EDF8;
+  --page-bg:var(--ot-bg);--page-text:var(--ot-ink);--page-muted:var(--ot-soft);
+  --page-surface:#fff;--page-surface-line:var(--ot-line);--page-shadow:0 6px 24px rgba(23,34,77,.08);
+  --page-link:var(--ot-ink);--card-radius:16px;--focus:#2B5BD7;--h2-bar:var(--ot-red);
+  --btn-bg:var(--ot-red);--btn-bg-hover:#A92514;--btn-text:#fff;--btn-border:0;
+  --btn-shadow:none;--btn-shadow-hover:none;--btn-shadow-active:none;--btn-radius:12px;
+  --soft-bg:#fff;--soft-text:var(--ot-ink);--soft-border:2px solid var(--ot-ink);--soft-bg-hover:var(--ot-pale);
+  --dis-bg:var(--ot-pale);--dis-text:var(--ot-soft);--dis-line:#8A93B3;
+  --pill-bg:var(--ot-sun);--pill-text:var(--ot-ink);--pill-border:0;--pill-dot:var(--ot-red);
+  --step-bg:var(--ot-ink);--step-text:#fff;--step-radius:50%;--check-bg:#DCF3E6;--check-ink:#14663F;
+  --img-border:0;--img-shadow:0 12px 32px rgba(23,34,77,.18);--img-radius:22px;
+  --sheet-bg:#fff;--sheet-line:var(--ot-line);--marker:var(--ot-red);--code-bg:var(--ot-pale);
+}
+/* the dashboard picture is a long page: show only its top */
+main.wrap .gallery .shot.wide{aspect-ratio:3/2;object-fit:cover;object-position:top}
+main.wrap article h3{margin:28px 0 8px}
+@media (min-width:640px){
+  main.wrap .gallery{grid-template-columns:repeat(3,1fr);align-items:start}
+  main.wrap .gallery .shot.wide{grid-column:1 / -1}
+  main.wrap .gallery .shot.tall{grid-column:auto;grid-row:auto;height:auto}
+}
