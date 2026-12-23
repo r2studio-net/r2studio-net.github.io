@@ -56,7 +56,7 @@ is in `home.css`, glyphs are inline, no scripts, no inline styles). Paths are re
 Button: a live app gets `<a class="btn" href="{live URL}">Play now</a><span class="more" aria-hidden="true">View app →</span>`;
 an app that is not out yet gets `<a class="btn ghost" href="{slug}/">See the app</a>`. Pictures are shown at 2:1.
 
-Status badges (pick one): `<span class="badge b-soon">Coming soon</span>` or `<span class="badge b-live">Live now</span>`.
+Status badges (pick one): `<span class="badge b-soon">Soon on Google Play</span>` or `<span class="badge b-live">Live now</span>`.
 Never use the Android robot (brand guard and Google trademark rules).
 The whole card is clickable through the title link; the optional button stays clickable on top of it.
 
