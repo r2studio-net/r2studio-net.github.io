@@ -1,0 +1,24 @@
+/* Araw-Araw page theme. Source: araw-araw/code/.../ui/Theme.kt (Palette) and docs/PRD.md "Look".
+   Loaded after site.css on Araw-Araw pages only. Never styles the header or footer. System fonts.
+   Contrast: white on canvas #0E0722 19.6:1, on card #1E1444 16.7:1; muted #BFB8DE on canvas 10.5:1, on card 9.0:1;
+   lime #C6FF3D links on canvas 16.7:1, on card 14.3:1; dark #140A33 on lime 15.9:1; pill pink #FF8ADF on #33227C 5.8:1. */
+:root{
+  --aa-canvas:#0E0722;--aa-card:#1E1444;--aa-line:#3A2C78;--aa-lime:#C6FF3D;--aa-dark:#140A33;
+  --aa-soft:#BFB8DE;--aa-bubble:#33227C;--aa-pink:#FF8ADF;--aa-orange:#FF7A1F;
+  --page-bg:var(--aa-canvas);--page-text:#fff;--page-muted:var(--aa-soft);
+  --page-surface:var(--aa-card);--page-surface-line:var(--aa-line);--page-shadow:none;
+  --page-link:var(--aa-lime);--card-radius:20px;--focus:var(--aa-lime);
+  --h2-bar:linear-gradient(90deg,#FF2FD3,var(--aa-orange));
+  --btn-bg:var(--aa-lime);--btn-bg-hover:#D6FF73;--btn-text:var(--aa-dark);--btn-border:0;--btn-radius:28px;
+  --soft-bg:transparent;--soft-text:var(--aa-lime);--soft-border:2px solid var(--aa-lime);--soft-bg-hover:var(--aa-bubble);
+  --pill-bg:var(--aa-bubble);--pill-text:var(--aa-pink);--pill-border:0;--pill-dot:var(--aa-orange);
+  --check-bg:var(--aa-lime);--check-ink:var(--aa-dark);
+  --img-border:0;--img-shadow:0 16px 40px rgba(0,0,0,.4);--img-radius:24px;
+  --sheet-bg:var(--aa-card);--sheet-line:var(--aa-line);--marker:var(--aa-pink);--code-bg:var(--aa-bubble);
+}
+main.wrap section.hero > h1{color:var(--aa-lime);font-style:italic;font-weight:900}
+main.wrap article h1,main.wrap article h2{color:var(--aa-lime)}
+main.wrap article strong{color:#fff}
+@media (min-width:700px){
+  main.wrap .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+}
