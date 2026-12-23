@@ -67,6 +67,12 @@ The whole card is clickable through the title link; the optional button stays cl
 comment markers, and check that no `_URL` placeholder is left (`git grep -n "_PAGE_URL"`). Plain `<a>` links only: no
 Facebook or Buy Me a Coffee widget, button script or embed, because the site promises no trackers.
 
+## "What makes it different" (every app)
+
+Each app page has a `table.compare` after the buttons, and its home card has one `p.edge` line. Rules: every "Similar apps" cell needs research
+behind it (which apps, when, how many) and a `p.basis` line saying so. Never name a rival, never write "the only app" or "no other app", and
+leave the row out if nobody checked. Research: `Studio\reports\2026-12-23\`, `Projects\<slug>\docs\CRITIQUE.md`. Recheck before a launch.
+
 ## Per-app themes
 
 Each app may have **one** `<slug>/theme.css`, linked **after** `site.css` on that app's pages only:
