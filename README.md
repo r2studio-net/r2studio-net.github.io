@@ -1,6 +1,10 @@
 # R2 Studio website (GitHub Pages)
 
 Live at https://r2studio.net/ once pushed. Plain HTML and CSS, no build step, no JavaScript, no external requests.
+
+**One exception:** `ipon/` (Ipon Sheet) is a built page with its own JavaScript. Never edit it here: change
+`G:\Apps\Projects\ipon-sheet\code` and run `npm run site`, which copies the build into `ipon/`. It still makes no external
+requests. People's sheets are saved per address, so `/ipon/` must never move or be renamed.
 Design spec: `Publisher/brand/SITE_DESIGN.md` (kept outside this repo) (preview: `brand\site-mockup.html`).
 
 - `index.html`: home page; one card snippet per app between the `APPS` comments.

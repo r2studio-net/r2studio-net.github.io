@@ -1,0 +1,6 @@
+/* Ipon Sheet privacy page, loaded after the site's site.css. */
+:root{--page-bg:#0F0826;--page-text:#fff;--page-muted:#C9BFF0;--page-surface:#1D1047;--page-surface-line:#4A35A0;--page-shadow:none;
+  --page-link:#C8FF3E;--card-radius:20px;--focus:#C8FF3E;--sheet-bg:#1D1047;--sheet-line:#4A35A0;--marker:#FF5CCB;--code-bg:#2A1A66;
+  --h2-bar:linear-gradient(90deg,#FF7A1A,#FF3EC8)}
+main.wrap article h1,main.wrap article h2{color:#C8FF3E}
+main.wrap article strong{color:#fff}
