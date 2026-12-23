@@ -1,0 +1,15 @@
+/* Submeter Bill page theme. Source: submeter-bill/code/.../ui/Parts.kt (Palette, Skin).
+   Loaded after site.css on Submeter Bill pages only. Never styles the header or footer. System fonts.
+   Contrast: ink #10243A on page #F3F6F9 14.5:1, on yellow #FFC93C 10.2:1; muted #48596B on page 6.6:1; white on ink 15.7:1. */
+:root{
+  --sb-ink:#10243A;--sb-soft:#48596B;--sb-yellow:#FFC93C;--sb-pale:#FFF1C7;--sb-line:#D5DDE5;
+  --page-bg:#F3F6F9;--page-text:var(--sb-ink);--page-muted:var(--sb-soft);
+  --page-surface:#fff;--page-surface-line:var(--sb-line);--page-shadow:none;
+  --page-link:var(--sb-ink);--card-radius:16px;--focus:var(--sb-ink);--h2-bar:var(--sb-yellow);
+  --btn-bg:var(--sb-ink);--btn-bg-hover:#24405E;--btn-text:#fff;--btn-border:0;--btn-shadow:none;--btn-shadow-hover:none;--btn-shadow-active:none;--btn-radius:16px;
+  --soft-text:var(--sb-ink);--soft-border:2px solid var(--sb-ink);--soft-bg-hover:var(--sb-pale);
+  --pill-bg:var(--sb-pale);--pill-text:var(--sb-ink);--pill-border:0;--pill-dot:#F5A800;
+  --step-bg:var(--sb-ink);--step-text:#fff;--step-radius:8px;--check-bg:var(--sb-yellow);--check-ink:var(--sb-ink);
+  --img-border:0;--img-shadow:0 12px 32px rgba(16,36,58,.18);--img-radius:24px;
+  --sheet-line:var(--sb-line);--marker:#F5A800;--code-bg:#DCE6F0;
+}
