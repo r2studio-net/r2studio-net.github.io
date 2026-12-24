@@ -1,0 +1,19 @@
+/* Monito-Monita info page. After theme.css (tokens) and app.css. Look: the app's front page, seen close up: slips still closed.
+   Contrast: cream #FFF8EC on night #0E3A2F 11.9:1; #C9D8CF on night 8.5:1; white on red 6.9:1; ink on paper 16:1;
+   muted #6B5E52 on paper 5.9:1; red #B3122E on paper 6.5:1; ink on gold 10:1. */
+body:has(.ap-mm){background:var(--mm-cream)}
+.ap-mm{background:var(--mm-cream);--page-text:var(--mm-ink);--page-muted:#6b5e52;--page-link:var(--mm-red-ink);--focus:var(--mm-ink);--ap-line:var(--mm-line);--ap-us:var(--mm-red)}
+.ap-mm .ap-top{color:var(--mm-cream);--focus:var(--mm-gold);
+  background:url("flags.svg") 0 0/96px 20px repeat-x,radial-gradient(70% 80% at 78% 20%,rgba(242,193,78,.2),transparent 70%),linear-gradient(180deg,var(--mm-night),var(--mm-night-2))}
+.ap-mm h1{font-size:min(13.4vw,6.25rem);line-height:1;font-weight:800;letter-spacing:-.025em;padding-top:56px}
+.ap-mm h2{font-weight:800;letter-spacing:-.015em;line-height:1.08;font-size:clamp(2.25rem,4.6vw,3.5rem)}
+.ap-mm dt{font-weight:800}
+.ap-mm .ap-q{background:var(--mm-gold);--ap-us:var(--mm-ink)}
+.ap-mm .ap-say{margin-top:16px}
+.ap-mm .ap-facts{color:var(--mm-muted)}
+.ap-mm .ap-pic{width:330px;height:300px;margin:60px auto 0}
+@media (min-width:1000px){
+  .ap-mm h1{padding-top:0}
+  .ap-mm .ap-say{margin-top:24px}
+  .ap-mm .ap-pic{position:absolute;z-index:-1;right:0;top:0;width:520px;height:620px;margin:0}
+}

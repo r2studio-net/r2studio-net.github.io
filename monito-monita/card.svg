@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+<!-- Monito-Monita home card: the parol with its slips, one of them open. Sits on: dark green night; paper and gold are both over 7:1 on it. -->
+<defs><linearGradient id="n" x2="0" y2="1"><stop stop-color="#0E3A2F"/><stop offset="1" stop-color="#0A2C23"/></linearGradient>
+<radialGradient id="g"><stop offset="0" stop-color="#F2C14E" stop-opacity=".6"/><stop offset=".55" stop-color="#F2C14E" stop-opacity=".16"/><stop offset="1" stop-color="#F2C14E" stop-opacity="0"/></radialGradient>
+<g id="p"><path d="M-44-17 0-23 44-16 42 20 0 14-42 21Z" fill="#FFF8EC"/><path d="M0-23 44-16 42 20 0 14Z" fill="#E3D5BB"/></g></defs>
+<path fill="url(#n)" d="M0 0h1200v600H0z"/>
+<g fill="none" stroke="#F2C14E" stroke-width="4"><path d="M150 0V250M290 0V400M910 0V400M1050 0V250"/></g>
+<g transform="translate(600 150)"><circle r="330" fill="url(#g)"/><circle r="190" fill="none" stroke="#F2C14E" stroke-width="20"/>
+<path transform="scale(4.900)" d="M0-36 8.820-12.130 34.240-11.120 14.270 4.640 21.160 29.120 0 15-21.160 29.120-14.270 4.640-34.240-11.120-8.820-12.130Z" fill="#FFD974"/>
+<path transform="scale(4.900)" d="M0 0V-36L8.820-12.130ZM0 0 34.240-11.120 14.270 4.640ZM0 0 21.160 29.120 0 15ZM0 0-21.160 29.120-14.270 4.640ZM0 0-34.240-11.120-8.820-12.130Z" fill="#DDA02F"/>
+<path transform="scale(1.500)" d="M0-36 8.820-12.130 34.240-11.120 14.270 4.640 21.160 29.120 0 15-21.160 29.120-14.270 4.640-34.240-11.120-8.820-12.130Z" fill="#FFF8EC"/></g>
+<use href="#p" transform="translate(150 262) rotate(-7) scale(1.700)"/><use href="#p" transform="translate(290 420) rotate(6) scale(1.700)"/><use href="#p" transform="translate(910 420) rotate(-8) scale(1.700)"/><use href="#p" transform="translate(1050 262) rotate(7) scale(1.700)"/>
+<path d="M576 340c-20 30 4 44-24 80M624 340c20 30-4 44 24 80" stroke="#F2C14E" stroke-width="6" fill="none"/>
+<path d="M600 340l-38-22v46zM600 340l38-22v46z" fill="#E0475B"/><circle cx="600" cy="340" r="13" fill="#F2C14E"/>
+<g transform="translate(600 485) rotate(-3) scale(1.330)"><path d="M-150-58 0-68 150-57 146 66 0 56-147 67Z" fill="#FFF8EC"/><path d="M0-68 150-57 146 66 0 56Z" fill="#F3E7D0"/>
+<text text-anchor="middle" y="20" font-size="78" font-weight="800" fill="#B3122E" font-family="Iowan Old Style,Palatino Linotype,Georgia,Noto Serif,serif">Dianne</text></g>
+</svg>
