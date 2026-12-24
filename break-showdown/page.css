@@ -1,0 +1,37 @@
+/* Break Showdown info page. After theme.css (fonts and tokens) and app.css. Look: the game's own front page, seen close up.
+   Contrast: text #EEF0FF on #07060F 17:1 and on #092233 14:1; muted #A9ADCF on #07060F 9:1; cyan on #092233 10:1;
+   pink on #092233 4.9:1 (title only); button #061016 on cyan 12:1. */
+body:has(.ap-bs){background:#07060f}
+.ap-bs{--page-font-body:var(--bs-fd);--page-muted:#a9adcf;--ap-line:#34324a;--ap-us:var(--bs-cyan);--focus:#fff;
+  --btn-bg:var(--bs-cyan);--btn-bg-hover:#7bf0ff;--btn-shadow:none;--btn-shadow-hover:none;--btn-shadow-active:none;--btn-case:none;--btn-tracking:0;
+  --pit:88px;--cx:50%;font-weight:600;font-size:1.1875rem;line-height:1.5}
+.ap-bs h1{font-size:min(19.6vw,8.5rem);font-size:calc((100vw - 40px)/4.92);line-height:.84;font-weight:700;letter-spacing:-.01em;text-transform:uppercase;padding-top:28px}
+.ap-bs h1 span:first-child{color:var(--bs-cyan);font-size:1.45em}
+.ap-bs h1 span:last-child{color:var(--bs-pink);margin-top:.06em}
+.ap-bs h2{font-weight:700;line-height:.95;letter-spacing:-.01em}
+.ap-bs .ap-say{margin-top:18px}
+.ap-bs .compare{font-size:1.1875rem}
+.ap-bs .compare tbody td:last-child{font-size:1.75rem;line-height:1.1}
+.ap-bs dt{font-size:1.5rem}
+.ap-bs .ap-q{padding-top:0}
+.ap-bs .ap-end{border-top:1px solid var(--ap-line)}
+.ap-bs dd{font-weight:500}
+.ap-bs .st{transform:scaleY(.5);transform-origin:0 138px}
+/* the arena: cyan half, lava pit, pink half */
+.ap-bs .ap-ground{--l:calc(var(--cx) - var(--pit)/2);--r:calc(var(--cx) + var(--pit)/2);height:232px;margin-top:28px;position:relative;
+  background:linear-gradient(90deg,#092233 0 var(--l),#ff7a1a 0 calc(var(--l) + 3px),transparent 0 calc(var(--r) - 3px),#ff7a1a 0 var(--r),#2c0d2b 0),linear-gradient(#2a0e05 25%,#6b2406 65%,#a63c08)}
+.ap-bs .ap-pic{position:absolute;left:var(--cx);top:52%;width:400px;height:220px;transform:translate(-50%,-50%)}
+@media (min-width:1000px){
+  .ap-bs{--pit:150px;--cx:calc(50% + 330px)}
+  .ap-bs h1{font-size:min(8.75rem,11.4vw);padding-top:0}
+  .ap-bs h1 span:first-child{font-size:1em}
+  .ap-bs .ap-say{max-width:15em;margin-top:28px}
+  .ap-bs .ap-ground{position:absolute;z-index:-1;inset:0;height:auto;margin:0}
+  .ap-bs .st{transform:none}
+  .ap-bs .ap-end{margin-top:0}
+  .ap-bs .ap-pic{width:810px;height:446px;top:66%}
+}
+/* the table is a tug too: our side on the cyan ground, past the lava line */
+@media (min-width:640px){
+  .ap-bs .compare :is(th,td):last-child{background:#092233;border-left:4px solid #ff7a1a;padding-inline:32px 24px}
+}

@@ -14,6 +14,8 @@ Design spec: `Publisher/brand/SITE_DESIGN.md` (kept outside this repo) (preview:
 - `<slug>/index.html`: app page. `<slug>/privacy/index.html`: privacy policy (must match the in-app text).
 - `<slug>/theme.css`: optional per-app look (see "Per-app themes" below).
 - `assets/site.css`: shared style (studio tokens, page tokens, header, footer, app and privacy pages).
+- `assets/app.css`: shared shape of the web apps' info pages (`main.ap`: poster, comparison, questions, small print).
+  `<slug>/page.css`: that page's own look. The page loads `site.css`, `theme.css`, `app.css`, `page.css`, in that order.
 - `assets/home.css`: home page only, the "sunset" look (2026-12-23): sky, mango sun with the logo, app cards, about box.
 - `assets/r2studio-symbol-sun.png`: the navy R2 with a white sun, for use on mango only (the gold sun would vanish there).
 - Logo (adopted 2026-12-21; masters and colours in `Publisher/brand/logo/`): `assets/r2studio-logo.png` (navy tile, light
@@ -69,7 +71,7 @@ Facebook or Buy Me a Coffee widget, button script or embed, because the site pro
 
 ## "What makes it different" (every app)
 
-Each app page has a `table.compare` after the buttons, and its home card has one `p.edge` line. Rules: every "Similar apps" cell needs research
+Each app page has a `table.compare` after the buttons (or the poster), and its home card has one `p.edge` line. Rules: every "Similar apps" cell needs research
 behind it (which apps, when, how many) and a `p.basis` line saying so. Never name a rival, never write "the only app" or "no other app", and
 leave the row out if nobody checked. Research: `Studio\reports\2026-12-23\`, `Projects\<slug>\docs\CRITIQUE.md`. Recheck before a launch.
 
@@ -81,15 +83,16 @@ app page `<link rel="stylesheet" href="theme.css">`, privacy page `<link rel="st
 Rules (for every app, now and later):
 1. Set only page tokens (`--page-*`, `--btn-*`, `--soft-*`, `--dis-*`, `--pill-*`, `--step-*`, `--check-*`, `--img-*`,
    `--sheet-*`, `--h2-bar`, `--focus`, `--card-radius`, `--marker`, `--code-bg`; defaults in `site.css`) plus the app's own
-   `--<prefix>-*` variables, in `:root`.
-2. Every extra selector starts with `main.wrap` (or is `body` for the page background). **Never style `.top`, `header`,
+   `--<prefix>-*` variables, in `:root`. A `page.css` sets them on its own `main` class instead (`.ap-<prefix>`), so privacy pages don't change.
+2. Every extra selector starts with `main.wrap` (or is `body` for the page background). In `app.css` and `page.css`: `.ap` or
+   `.ap-<prefix>` (or `body:has(.ap-<prefix>)`). **Never style `.top`, `header`,
    `footer`, `.site-footer`, or studio tokens** (`--ink`, `--cream`, `--coral`…). The header and footer stay R2 Studio.
 3. Take colours, fonts and shapes from the app's real source (CSS, Compose theme, DESIGN.md) and cite the file at the top.
 4. Fonts: system fonts, or the app's own self-hosted font files with their licence file in `<slug>/fonts/`. Never Google Fonts or a CDN.
 5. Privacy pages: themed accents only (headings, markers, links, sheet colour). Body text stays in the system font at
    17px/1.7, contrast 7:1 where possible and never under 4.5:1.
 6. Put a contrast table (text 4.5:1 or more; large text and icons 3:1 or more) as a comment at the top of `theme.css`.
-7. Under 4 KB, no `@import`, no `url()` to anything outside the app's folder.
+7. `theme.css`, `app.css` and `page.css`: each under 4 KB, no `@import`, no `url()` to anything outside the app's folder.
 8. Without `theme.css` the page must still look right (studio defaults).
 
 Current themes: `break-showdown/theme.css` (Web team, dark neon arcade, Rajdhani), `mine-tally/theme.css`

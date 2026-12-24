@@ -1,0 +1,24 @@
+/* Tiwala Store info page. After theme.css (tokens) and app.css. Look: the poster on the seller's table.
+   Contrast: ink #2E1457 on paper #FFFEFB 15:1 and on mango #FFCB47 10:1; ube #6A35B5 on paper 7:1; muted #5D4A7D on paper 7:1;
+   #4A3570 on mango 6.5:1; white on ube 7.5:1. */
+body:has(.ap-ts){background:#fffefb}
+.ap-ts{--se:Georgia,"Noto Serif",serif;
+  --cd:"Avenir Next Condensed","Bahnschrift SemiCondensed","Bahnschrift","Arial Narrow","Roboto Condensed",sans-serif-condensed,sans-serif;
+  --page-font-display:var(--se);--page-font-body:var(--se);--btn-font:var(--cd);--btn-radius:8px;--ap-line:var(--ot-line);--ap-us:var(--ot-red);font-size:1.1875rem}
+.ap-ts h1{font-size:min(20vw,6.75rem);line-height:.96;font-weight:400;letter-spacing:-.035em;white-space:nowrap;margin:10px 0 0 -.04em}
+.ap-ts .ap-name{font:700 1.75rem/1.2 var(--cd);color:var(--ot-red);padding-top:28px}
+.ap-ts .ap-line{font:italic 400 min(9.2vw,2.875rem)/1.15 var(--se);color:var(--ot-red);margin-top:14px}
+.ap-ts .ap-say{margin-top:16px}
+.ap-ts .ap-top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:15px;background:var(--ot-ink)}
+.ap-ts .ap-pic{width:100%;height:84vw;max-height:440px;object-fit:cover;overflow:clip;margin-top:12px}
+.ap-ts h2{font-weight:400;letter-spacing:-.03em}
+.ap-ts .ap-diff{background:#ffcb47;--ap-line:rgba(46,20,87,.3);--page-muted:#4a3570;--ap-us:var(--ot-ink)}
+.ap-ts .compare{font-size:1.125rem}
+.ap-ts .compare tbody th{font:700 1.375rem/1.25 var(--cd)}
+.ap-ts .compare tbody td:last-child{font-weight:400}
+.ap-ts dt{font:700 1.5rem/1.2 var(--cd)}
+@media (min-width:1000px){
+  .ap-ts .ap-name{padding-top:0}
+  .ap-ts .ap-top .ap-w{padding-bottom:15px}
+  .ap-ts .ap-pic{position:absolute;z-index:-1;right:20px;bottom:0;width:min(600px,46vw);height:min(540px,41.4vw);max-height:none;margin:0}
+}
