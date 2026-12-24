@@ -12,6 +12,6 @@
 <use href="#p" transform="translate(150 262) rotate(-7) scale(1.700)"/><use href="#p" transform="translate(290 420) rotate(6) scale(1.700)"/><use href="#p" transform="translate(910 420) rotate(-8) scale(1.700)"/><use href="#p" transform="translate(1050 262) rotate(7) scale(1.700)"/>
 <path d="M576 340c-20 30 4 44-24 80M624 340c20 30-4 44 24 80" stroke="#F2C14E" stroke-width="6" fill="none"/>
 <path d="M600 340l-38-22v46zM600 340l38-22v46z" fill="#E0475B"/><circle cx="600" cy="340" r="13" fill="#F2C14E"/>
-<g transform="translate(600 485) rotate(-3) scale(1.330)"><path d="M-150-58 0-68 150-57 146 66 0 56-147 67Z" fill="#FFF8EC"/><path d="M0-68 150-57 146 66 0 56Z" fill="#F3E7D0"/>
-<text text-anchor="middle" y="20" font-size="78" font-weight="800" fill="#B3122E" font-family="Iowan Old Style,Palatino Linotype,Georgia,Noto Serif,serif">Dianne</text></g>
+<g transform="translate(600 485) rotate(-3) scale(1.330)"><path d="M-165-58 0-68 165-57 161 66 0 56-162 67Z" fill="#FFF8EC"/><path d="M0-68 165-57 161 66 0 56Z" fill="#F3E7D0"/>
+<text text-anchor="middle" y="15" font-size="64" font-weight="800" fill="#B3122E" font-family="Iowan Old Style,Palatino Linotype,Georgia,Noto Serif,serif">Marianne</text></g>
 </svg>
