@@ -5,7 +5,10 @@ Live at https://r2studio.net/ once pushed. Plain HTML and CSS, no build step, no
 **One exception:** `ipon/` (Ipon Sheet) is a built page with its own JavaScript. Never edit it here: change
 `G:\Apps\Projects\ipon-sheet\code` and run `npm run site`, which copies the build into `ipon/`. It still makes no external
 requests. People's sheets are saved per address, so `/ipon/` must never move or be renamed.
-**Second exception:** `submeter-bill/s/` opens a tenant's bill link with its own small JavaScript (no build step; edit it here). Contract:
+**Second exception:** `tawid-araw/` (Tawid Araw) is a built page too, with its own JavaScript and an offline copy (`sw.js`, for that folder
+only). Never edit it here: change `G:\Apps\Projects\money-time\code` and run `npm run site`. It makes no external requests. `/tawid-araw/`
+must never move or be renamed, and never delete its `sw.js`: see section 6 of `Projects\money-time\docs\DEPLOY_CHECKLIST.md`.
+**Third exception:** `submeter-bill/s/` opens a tenant's bill link with its own small JavaScript (no build step; edit it here). Contract:
 `Projects\submeter-bill\docs\TENANT_LINK_PLAN.md`, section 4. Tests: `node G:\Apps\Projects\submeter-bill\web-tests\test.mjs`. Old links must
 keep opening, so `/submeter-bill/s/` must never move. No analytics, storage or outside files there.
 Design spec: `Publisher/brand/SITE_DESIGN.md` (kept outside this repo) (preview: `brand\site-mockup.html`).
