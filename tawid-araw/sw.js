@@ -1,5 +1,5 @@
 // Offline copy of the app (INFRA.md section 6). The build fills in the id and the file list. It never sees plan data.
-const PRE = "moneytime-", CACHE = PRE + "71f12347f6", FILES = ["./","./privacy/","./manifest.webmanifest","./assets/index-WubAI6jp.js","./assets/index-mkKxNE_E.js","./assets/ui-BLoggxLu.js","./assets/ui-Dw17atz4.css","./assets/young-serif-B1yBw_gy.woff2","./favicon.svg","./icon-180.png","./icon-192.png","./icon-512.png"], HOME = new URL("./", self.location).href;
+const PRE = "moneytime-", CACHE = PRE + "d0bea03a27", FILES = ["./","./privacy/","./manifest.webmanifest","./assets/index-D7NeKUWY.js","./assets/index-DSZxYLh_.js","./assets/ui-Dz_pBt55.js","./assets/ui-LaLxaupt.css","./assets/young-serif-B1yBw_gy.woff2","./favicon.svg","./icon-180.png","./icon-192.png","./icon-512.png"], HOME = new URL("./", self.location).href;
 
 self.addEventListener("install", (e) => {
   self.skipWaiting(); // open pages already have all their code, and are never reloaded
